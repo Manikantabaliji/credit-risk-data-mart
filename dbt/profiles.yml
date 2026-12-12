@@ -1,0 +1,7 @@
+credit_risk_mart:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('CREDIT_RISK_DB', '../data/credit_risk.duckdb') }}"
+      threads: 4

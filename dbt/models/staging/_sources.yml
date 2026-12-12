@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw extracts loaded by ingest/load_raw.py.
+    tables:
+      - name: card_accounts
+        description: >
+          One row per credit card account. Six monthly statements (suffix 1 = Sep 2005
+          ... 6 = Apr 2005) and the default flag for Oct 2005.
+  - name: ml
+    description: Outputs written by ml/train_pd_model.py.
+    tables:
+      - name: pd_scores
+        description: Out-of-fold probability of default for every account.

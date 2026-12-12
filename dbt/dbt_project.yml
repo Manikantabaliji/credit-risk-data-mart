@@ -1,0 +1,28 @@
+name: credit_risk_mart
+version: "1.0.0"
+config-version: 2
+profile: credit_risk_mart
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+
+vars:
+  # Statement months in the source, index 1 = most recent (Sep 2005).
+  latest_statement_month: "2005-09-01"
+  # Expected-loss assumptions for unsecured card lending. Change here, rerun dbt.
+  lgd: 0.85        # loss given default
+  ccf: 0.50        # credit conversion factor on undrawn limit
+
+models:
+  credit_risk_mart:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

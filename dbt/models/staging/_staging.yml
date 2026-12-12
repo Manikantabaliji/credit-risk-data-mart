@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_card_accounts
+    description: Typed and decoded card accounts, one row per account.
+    columns:
+      - name: account_id
+        tests: [unique, not_null]
+      - name: credit_limit
+        tests:
+          - not_null
+          - positive_value
+      - name: education
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Graduate school', 'University', 'High school', 'Other/unknown']
+      - name: defaulted_next_month
+        tests: [not_null]

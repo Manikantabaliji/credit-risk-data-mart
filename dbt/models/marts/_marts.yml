@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: fct_account_month
+    description: Account-month panel. Six rows per account (Apr to Sep 2005).
+    columns:
+      - name: account_month_key
+        tests: [unique, not_null]
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_account')
+                field: account_id
+      - name: dpd_bucket
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['0 Current', '1 Early arrears (1-2 cycles)', '2 Late arrears (3+ cycles)']
+      - name: utilization
+        tests:
+          - not_null
+  - name: dim_account
+    description: One row per account with demographics and 6-month behaviour features.
+    columns:
+      - name: account_id
+        tests: [unique, not_null]
+  - name: mart_portfolio_monthly
+    description: Portfolio KPIs per statement month.
+    columns:
+      - name: statement_month
+        tests: [unique, not_null]
+  - name: mart_roll_rates
+    description: DPD bucket transition matrix (roll rates).
+  - name: mart_segment_risk
+    description: Observed default rate by segment.
+  - name: mart_expected_loss
+    description: PD x LGD x EAD per account, with risk grade.
+    columns:
+      - name: account_id
+        tests: [unique, not_null]
+      - name: pd
+        tests: [not_null]
